@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Registration | NSXAI 2.0</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Segoe UI", sans-serif;
+            background: linear-gradient(135deg, #cbe9ff, #e8f6ff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 1320px;
+            display: grid;
+            grid-template-columns: 2.3fr 1fr;
+            gap: 28px;
+            margin: 20px;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.18);
+            position: relative;
+        }
+
+        /* Dashboard button inside glass */
+        .dashboard-btn {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
+            text-decoration: none;
+        }
+
+        .dashboard-btn:hover { opacity: 0.85; }
+
+        h2 {
+            text-align: center;
+            color: #0f172a;
+            margin-top: 0;
+        }
+
+        h3 {
+            margin-top: 22px;
+            color: #0f172a;
+            border-bottom: 2px solid #93c5fd;
+            padding-bottom: 4px;
+        }
+
+        .form-grid {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px 20px;
+        }
+
+        .form-grid div {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        input {
+            width: 80%;
+            padding: 9px;
+            border-radius: 7px;
+            border: none;
+            outline: none;
+            margin-top: 4px;
+        }
+
+        small {
+            font-size: 11.5px;
+            color: #334155;
+        }
+
+        button {
+            margin-top: 30px;
+            width: 100%;
+            padding: 13px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: white;
+        }
+
+        /* Guide */
+        .guide h3 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .guide p {
+            font-size: 13px;
+            margin: 7px 0;
+            color: #0f172a;
+            line-height: 1.4;
+        }
+
+        .guide span {
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Registration Form -->
+    <div class="glass">
+        <!-- Dashboard button visible at top -->
+        <a href="{% url 'dashboard' %}" class="dashboard-btn">← Dashboard</a>
+
+        <h2>Patient Registration</h2>
+        <form action="{% url 'register_patient' %}" method="POST">
+            {% csrf_token %}
+
+            <!-- Demographic Details -->
+            <h3>Patient Demographic Details</h3>
+            <div class="form-grid">
+                <div>
+                    <label>Patient Name</label>
+                    <input type="text" name="patient_name" required>
+                    <small>Full name of the patient</small>
+                </div>
+
+                <div>
+                    <label>Age</label>
+                    <input type="number" name="age" min="0" max="100" required>
+                    <small>Valid range: 0 - 100 years</small>
+                </div>
+
+                <div>
+                    <label>Sex</label>
+                    <input type="number" name="sex" min="0" max="1" required>
+                    <small>0 = Female, 1 = Male</small>
+                </div>
+            </div>
+
+            <!-- Clinical Information -->
+            <h3>Clinical Information</h3>
+            <div class="form-grid">
+
+                <div>
+                    <label>Chest Pain Type (cp)</label>
+                    <input type="number" name="cp" min="0" max="3" required>
+                    <small>0 Typical, 1 Atypical, 2 Non-anginal, 3 Asymptomatic</small>
+                </div>
+
+                <div>
+                    <label>Resting Blood Pressure</label>
+                    <input type="number" name="trestbps" min="90" max="200" required>
+                    <small>90 – 200 mm Hg</small>
+                </div>
+
+                <div>
+                    <label>Serum Cholesterol</label>
+                    <input type="number" name="chol" min="120" max="570" required>
+                    <small>120 – 570 mg/dL</small>
+                </div>
+
+                <div>
+                    <label>Fasting Blood Sugar (fbs)</label>
+                    <input type="number" name="fbs" min="0" max="1" required>
+                    <small>0 ≤120 mg/dL, 1 &gt;120 mg/dL</small>
+                </div>
+
+                <div>
+                    <label>Rest ECG (restecg)</label>
+                    <input type="number" name="restecg" min="0" max="2" required>
+                    <small>0 Normal, 1 ST-T abnormality, 2 LV hypertrophy</small>
+                </div>
+
+                <div>
+                    <label>Max Heart Rate (thalach)</label>
+                    <input type="number" name="thalach" min="70" max="210" required>
+                    <small>70 – 210 bpm</small>
+                </div>
+
+                <div>
+                    <label>Exercise Induced Angina (exang)</label>
+                    <input type="number" name="exang" min="0" max="1" required>
+                    <small>0 No, 1 Yes</small>
+                </div>
+
+                <div>
+                    <label>ST Depression (oldpeak)</label>
+                    <input type="number" step="0.1" name="oldpeak" min="0" max="6.2" required>
+                    <small>0.0 – 6.2</small>
+                </div>
+
+                <div>
+                    <label>Slope of ST Segment</label>
+                    <input type="number" name="slope" min="0" max="2" required>
+                    <small>0 Down, 1 Flat, 2 Up</small>
+                </div>
+
+                <div>
+                    <label>Number of Major Vessels (ca)</label>
+                    <input type="number" name="ca" min="0" max="4" required>
+                    <small>0 – 4</small>
+                </div>
+
+                <div>
+                    <label>Thalassemia (thal)</label>
+                    <input type="number" name="thal" min="0" max="3" required>
+                    <small>0 Unknown, 1 Fixed, 2 Normal, 3 Reversible</small>
+                </div>
+
+            </div>
+
+            <button type="submit">Register Patient</button>
+        </form>
+    </div>
+
+    <!-- Encoding Guide -->
+    <div class="glass guide">
+        <h3>Clinical Encoding Reference</h3>
+
+        <p><span>cp:</span> Chest pain category</p>
+        <p><span>fbs:</span> Fasting blood sugar indicator</p>
+        <p><span>restecg:</span> Resting ECG result</p>
+        <p><span>exang:</span> Exercise angina presence</p>
+        <p><span>slope:</span> ST segment slope</p>
+        <p><span>thal:</span> Thallium stress result</p>
+
+        <p style="margin-top:15px;">
+            All values follow UCI Heart Disease Dataset.
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

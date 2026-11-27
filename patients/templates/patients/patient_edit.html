@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Patient | NSXAI 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --primary: #38bdf8;
+    --secondary: #0ea5e9;
+    --accent: #6366f1;
+    --text-dark: #0f172a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #cfe9ff, #e0f2ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+}
+
+h2 {
+    text-align: center;
+    margin-top: 0;
+    color: var(--text-dark);
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.section h3 {
+    margin-bottom: 15px;
+    color: var(--text-dark);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+input {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+small {
+    font-size: 11px;
+    opacity: 0.8;
+}
+
+.actions {
+    text-align: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    color: white;
+    cursor: pointer;
+}
+
+.update {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+.cancel {
+    background: #64748b;
+    margin-left: 10px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    text-decoration: none;
+}
+.dashboard-btn:hover { opacity: 0.85; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="glass">
+
+    <!-- Dashboard Button -->
+    <a href="{% url 'dashboard' %}" class="dashboard-btn">← Dashboard</a>
+
+    <h2>Edit Patient Details</h2>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <!-- Patient Demographics -->
+        <div class="section">
+            <h3>Patient Demographic Information</h3>
+            <div class="grid">
+                <div class="field">
+                    <label>Patient Name</label>
+                    <input type="text" name="patient_name" value="{{ patient.patient_name }}" required>
+                </div>
+                <div class="field">
+                    <label>Age</label>
+                    <input type="number" name="age" value="{{ patient.age }}" required>
+                    <small>Range: 0 – 100 years</small>
+                </div>
+                <div class="field">
+                    <label>Sex</label>
+                    <input type="number" name="sex" value="{{ patient.sex }}" required>
+                    <small>0 = Female, 1 = Male</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clinical Information -->
+        <div class="section">
+            <h3>Clinical Information (Heart Dataset)</h3>
+            <div class="grid">
+                <div class="field">
+                    <label>Chest Pain Type (cp)</label>
+                    <input type="number" name="cp" value="{{ patient.cp }}" required>
+                </div>
+                <div class="field">
+                    <label>Resting Blood Pressure (trestbps)</label>
+                    <input type="number" name="trestbps" value="{{ patient.trestbps }}" required>
+                </div>
+                <div class="field">
+                    <label>Serum Cholesterol (chol)</label>
+                    <input type="number" name="chol" value="{{ patient.chol }}" required>
+                </div>
+                <div class="field">
+                    <label>Fasting Blood Sugar (fbs)</label>
+                    <input type="number" name="fbs" value="{{ patient.fbs }}" required>
+                </div>
+                <div class="field">
+                    <label>Resting ECG (restecg)</label>
+                    <input type="number" name="restecg" value="{{ patient.restecg }}" required>
+                </div>
+                <div class="field">
+                    <label>Max Heart Rate (thalach)</label>
+                    <input type="number" name="thalach" value="{{ patient.thalach }}" required>
+                </div>
+                <div class="field">
+                    <label>Exercise Induced Angina (exang)</label>
+                    <input type="number" name="exang" value="{{ patient.exang }}" required>
+                </div>
+                <div class="field">
+                    <label>ST Depression (oldpeak)</label>
+                    <input type="text" name="oldpeak" value="{{ patient.oldpeak }}" required>
+                </div>
+                <div class="field">
+                    <label>Slope</label>
+                    <input type="number" name="slope" value="{{ patient.slope }}" required>
+                </div>
+                <div class="field">
+                    <label>Major Vessels (ca)</label>
+                    <input type="number" name="ca" value="{{ patient.ca }}" required>
+                </div>
+                <div class="field">
+                    <label>Thal</label>
+                    <input type="number" name="thal" value="{{ patient.thal }}" required>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button type="submit" class="update">Update Details</button>
+            <a href="{% url 'patients_list' %}">
+                <button type="button" class="cancel">Cancel</button>
+            </a>
+        </div>
+    </form>
+
+</div>
+</div>
+
+</body>
+</html>

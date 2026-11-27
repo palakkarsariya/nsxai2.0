@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>NS-XAI 2.0 Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * { box-sizing: border-box; font-family: "Segoe UI", sans-serif; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #89f7fe, #66a6ff);
+            /* background-image: url(https://tse1.mm.bing.net/th/id/OIP.LBQRN8UwxKIsS9y2TG5q3QHaE8?pid=Api&P=0&h=180);
+            background-position: center;
+            background-size: 100%;
+            color: #0f172a; */
+        }
+
+        /* Header */
+        header {
+            padding: 25px 50px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+        header p { margin-top: 6px; font-size: 14px; opacity: 0.85; }
+
+        /* Main container */
+        .container { padding: 50px; max-width: 1200px; margin: auto; }
+        .title { font-size: 40px; margin-bottom: 30px; font-weight: 600; text-align: center; }
+
+        /* Card Layout */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            padding: 28px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18); }
+        .card h3 { margin-top: 0; font-size: 18px; margin-bottom: 12px; }
+        .card p { font-size: 14px; line-height: 1.65; opacity: 0.9; }
+
+        .card a, header button {
+            display: inline-block;
+            margin-top: 18px;
+            padding: 10px 22px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: #ffffff;
+            font-size: 14px;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: opacity 0.2s ease;
+        }
+
+        header button { border: none; }
+        header button:hover { cursor: pointer; }
+        .card a:hover { opacity: 0.85; }
+
+        /* Footer */
+        footer { text-align: center; margin-top: 60px; padding-bottom: 20px; font-size: 13px; opacity: 0.75; }
+
+        /* Team Section (scoped styles only for new cards) */
+        #team-section { display: none; margin-top: 40px; text-align: center; }
+        #team-section h2 { margin-bottom: 25px; }
+
+        .team-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 18px;
+            padding: 28px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+            width: 280px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .team-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18); }
+
+        .toggle-btn {
+            display: block;
+            margin: 40px auto;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #2563eb, #38bdf8);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .toggle-btn:hover { opacity: 0.85; }
+
+        .team-card strong {
+            font-size: 11px;
+            background-color: #c2f0f5;
+            padding: 2px 10px;
+            border-radius: 50px;
+            border: 1px solid #092b6b;
+            color: #092b6b;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>NS-XAI 2.0 – Neural Self-Explanatory AI</h1>
+        <p>Real-Time Prediction with NLP-Based Explanations for Heart Disease</p>
+    </div>
+    <div>
+        <form action="{% url 'logout' %}" method="post" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</header>
+
+<div class="container">
+    <div class="title">Welcome, {{ request.user.username }}</div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>Patient Registration</h3>
+            <p>Capture patient demographics and clinical vitals required for heart disease prediction.</p>
+            <a href="{% url 'register_patient' %}">Register Patient</a>
+        </div>
+
+        <div class="card">
+            <h3>Patient List</h3>
+            <p>View, edit, or delete patient records stored securely in the database.</p>
+            <a href="{% url 'patients_list' %}">View Patients</a>
+        </div>
+
+        <div class="card">
+            <h3>Diagnosis Module</h3>
+            <p>NS-XAI 2.0 predicts heart disease and generates real-time NLP explanations.</p>
+            <a href="{% url 'diagnosis_page' %}">Start Diagnosis</a>
+        </div>
+    </div>
+
+    <!-- Single Toggle Button -->
+    <button class="toggle-btn" onclick="toggleTeam()">Show Team Members</button>
+
+    <!-- Team Section -->
+    <div id="team-section">
+        <h2>Our Team</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <h3>Dr. E Murali</h3>
+                <p>Professor & Head, Department of AIDS<br>
+                   Siddharth Institute of Engineering & Technology<br>
+                   Puttur, Andhra Pradesh, India</p>
+            </div>
+            <div class="team-card">
+                <h3>V Eswar</h3>
+                <strong><i>22F61A3330</i></strong>
+                <p>Final Year, Department of AIDS<br>
+                   Siddharth Institute of Engineering & Technology<br>
+                   Puttur, Andhra Pradesh, India</p>
+            </div>
+            <div class="team-card">
+                <h3>G Abinaya</h3>
+                <strong><i>22F61A3303</i></strong>
+                <p>Final Year, Department of AIDS<br>
+                   Siddharth Institute of Engineering & Technology<br>
+                   Puttur, Andhra Pradesh, India</p>
+            </div>
+            <div class="team-card">
+                <h3>Erappa Harshitha</h3>
+                <strong><i>22F61A3347</i></strong>
+                <p>Final Year, Department of AIDS<br>
+                   Siddharth Institute of Engineering & Technology<br>
+                   Puttur, Andhra Pradesh, India</p>
+            </div>
+            <div class="team-card">
+                <h3>Atthur Jeevan Reddy</h3>
+                <strong><i>22F61A3360</i></strong>
+                <p>Final Year, Department of AIDS<br>
+                   Siddharth Institute of Engineering & Technology<br>
+                   Puttur, Andhra Pradesh, India</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    2026 - All Rights Reserved
+</footer>
+
+<script>
+    function toggleTeam() {
+        const section = document.getElementById("team-section");
+        const btn = document.querySelector(".toggle-btn");
+        if (section.style.display === "none" || section.style.display === "") {
+            section.style.display = "block";
+            btn.textContent = "Hide Team Members";
+        } else {
+            section.style.display = "none";
+            btn.textContent = "Show Team Members";
+        }
+    }
+</script>
+
+</body>
+</html>

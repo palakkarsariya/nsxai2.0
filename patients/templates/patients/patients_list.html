@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Patients List | NSXAI 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --primary: #38bdf8;
+    --secondary: #0ea5e9;
+    --text-dark: #0f172a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #cfe9ff, #e0f2ff);
+}
+
+.container {
+    margin: 30px auto;
+    width: 95%;
+    max-width: 1200px;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.header h2 {
+    margin: 0;
+    color: var(--text-dark);
+}
+
+.header button {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+}
+
+/* Dashboard button */
+.dashboard-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    text-decoration: none;
+    margin-right: 10px;
+}
+
+.dashboard-btn:hover { opacity: 0.85; }
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+thead {
+    background: #82ceee51;
+}
+
+th, td {
+    padding: 12px 10px;
+    text-align: center; 
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+th { font-weight: 700; }
+
+tbody tr { transition: background 0.2s; }
+
+tbody tr:hover { background: rgba(255, 255, 255, 0.35); }
+
+/* Action Buttons */
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.actions button {
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: none;
+    font-size: 12.5px;
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+}
+
+.edit {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+.delete {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+.diagnose {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+/* Empty State */
+.empty {
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+    color: #334155;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="glass">
+
+    <div class="header">
+        <div style="display:flex; gap:10px; align-items:center;">
+            <a href="{% url 'dashboard' %}" class="dashboard-btn">← Dashboard</a>
+            <h2>Registered Patients</h2>
+        </div>
+        <a href="{% url 'register_patient' %}"><button>+ Add Patient</button></a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Patient Name</th>
+                <th>Age</th>
+                <th>Sex</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for patient in patients %}
+            <tr>
+                <td>25ES0{{ patient.pk }}</td>
+                <td>{{ patient.patient_name }}</td>
+                <td>{{ patient.age }}</td>
+                {% if patient.sex == 0 %}
+                <td>Female</td>
+                {% else %}
+                <td>Male</td>
+                {% endif %}
+                <td>
+                    <div class="actions">
+                        <a href="{% url 'patient_edit' patient.pk %}"><button class="edit">Edit</button></a>
+                        <form action="{% url 'patient_delete' patient.pk %}" method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <button type="submit" class="delete">Delete</button>
+                        </form>
+
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+
+            {% if not patients %}
+            <tr>
+                <td colspan="5" class="empty">
+                    No patients registered.
+                </td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+
+</div>
+</div>
+
+</body>
+</html>

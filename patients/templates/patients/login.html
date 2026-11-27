@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Login | NSXAI 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.18);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --primary: #38bdf8;
+    --secondary: #0ea5e9;
+    --text-dark: #0f172a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #cfe9ff, #e0f2ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    color: rgb(22, 99, 147);
+}
+
+.login-wrapper {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 35px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.12);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: rgb(22, 99, 147);
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 14px;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+label {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+input {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    transition: opacity 0.2s ease;
+}
+
+button:hover { opacity: 0.85; }
+
+.footer-text {
+    margin-top: 18px;
+    font-size: 12px;
+    text-align: center;
+    opacity: 0.7;
+}
+
+.error {
+    margin-top: 15px;
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<h1>NSXAI-2.0 Heart Disease Prediction</h1>
+
+<div class="login-wrapper">
+<div class="glass">
+
+<h2>Admin Login</h2>
+<p class="subtitle">NSXAI 2.0 Decision Support System</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="field">
+        <label>Admin ID</label>
+        <input type="text" name="username" required>
+    </div>
+
+    <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" required>
+    </div>
+
+    <button type="submit">Login</button>
+</form>
+
+{% if form.errors %}
+  <p class="error">Invalid credentials. Try again.</p>
+{% endif %}
+
+<p class="footer-text">
+    Authorized access only
+</p>
+
+</div>
+</div>
+
+</body>
+</html>
