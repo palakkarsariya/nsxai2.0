@@ -111,3 +111,57 @@ def diagnosis_page(request):
         "result": result
     })
 
+# ==========================================
+# CUSTOMER REPORT PAGE
+# ==========================================
+
+def customer_report(request):
+    result = None
+    error = None
+
+    if request.method == "POST":
+        patient_id = request.POST.get("patient_id", "").strip()
+        patient_name = request.POST.get("patient_name", "").strip()
+        age = request.POST.get("age", "").strip()
+
+        # Check that all details are entered
+        if not patient_id or not patient_name or not age:
+            error = "Please enter your Patient ID, full name and age."
+
+        elif not patient_id.isdigit() or not age.isdigit():
+            error = "Please enter a valid Patient ID and age."
+
+        else:
+            # Find a patient matching all three details
+            patient = Patient.objects.filter(
+                id=int(patient_id),
+                patient_name__iexact=patient_name,
+                age=int(age)
+            ).first()
+
+            if patient is None:
+                error = (
+                    "No matching patient report was found. "
+                    "Please check your details and try again."
+                )
+
+            else:
+                # Generate the prediction and explanation
+                label, prob = predict(patient)
+                explanation = explain(patient, label, prob)
+
+                result = {
+                    "patient": patient,
+                    "label": label,
+                    "prob": prob,
+                    "explanation": explanation
+                }
+
+    return render(
+        request,
+        "patients/customer_report.html",
+        {
+            "result": result,
+            "error": error
+        }
+    )

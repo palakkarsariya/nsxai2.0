@@ -1,10 +1,24 @@
+
 import os
+import logging
+from pathlib import Path
+from dotenv import load_dotenv
 from google import genai
 
-# Initialize Gemini client with your API key
-GEMINI_API_KEY = "AIzaSyDKfEZLEes-OxC4qaeqBps0bOZI1eqT4zw"
-# AIzaSyDb4jXiQ4ATp8A8bxQVTvzR4J_aintF5RQ
-client = genai.Client(api_key=GEMINI_API_KEY)
+logger = logging.getLogger(__name__)
+
+# Load environment variables from the project root
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+# Get Gemini API key securely
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+client = (
+    genai.Client(api_key=GEMINI_API_KEY)
+    if GEMINI_API_KEY
+    else None
+)
 
 FEATURE_LABELS = {
     "age": "Age",
@@ -22,28 +36,51 @@ FEATURE_LABELS = {
     "thal": "Thalassemia"
 }
 
+
 def explain(patient, label, prob):
-    """Use Gemini AI (via google-genai) to generate a human-readable explanation."""
-    features = {f: getattr(patient, f) for f in FEATURE_LABELS.keys()}
+
+    if client is None:
+        logger.error("Gemini API key is missing.")
+        return "AI explanation is currently unavailable."
+
+    features = {
+        field: getattr(patient, field)
+        for field in FEATURE_LABELS
+    }
 
     prompt = (
-        "You are a medical assistant. Given the following patient features and "
-        "the neural network prediction, explain in simple terms why the model "
-        "gave this result.\n\n"
-        f"Prediction: {label} (probability {prob:.2f})\n\n"
+        "Explain this machine-learning heart disease prediction "
+        "in simple English.\n\n"
+        "This is a model prediction, not a confirmed medical diagnosis. "
+        "Do not claim individual features caused the result. "
+        "Do not recommend treatment.\n\n"
+        f"Prediction: {label}\n"
+        f"Model probability: {prob:.2f}\n\n"
         "Patient features:\n"
     )
+
     for key, value in features.items():
         prompt += f"- {FEATURE_LABELS[key]}: {value}\n"
 
-    prompt += "\nProvide a clear, concise explanation highlighting the most relevant risk factors."
-
-    # Call Gemini model (use supported model name from list())
-    response = client.models.generate_content(
-        model="models/gemini-2.5-flash",
-        contents=prompt
+    prompt += (
+        "\nGive a short explanation of the prediction "
+        "based on patterns learned by the model."
     )
 
-    clean_text = response.text.replace("*", "")
-    clean_text = clean_text.replace("#", "")
-    return clean_text
+    try:
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
+
+        if not response.text:
+            return "The AI service returned no explanation."
+
+        return response.text.replace("*", "").replace("#", "").strip()
+
+    except Exception:
+        logger.exception("Gemini explanation generation failed.")
+        return (
+            "The prediction was generated, but the AI explanation "
+            "is temporarily unavailable."
+        )

@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NSXAI 2.0 | Customer Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #cfe9ff, #e0f2ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            color: #0f172a;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.35);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #075985;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #475569;
+        }
+
+        .section {
+            background: rgba(255,255,255,0.45);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            font-size: 15px;
+            background: rgba(255,255,255,0.9);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 22px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 13px;
+            border-radius: 9px;
+            margin-top: 18px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.65);
+            padding: 20px;
+            border-radius: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .card h3 {
+            color: #075985;
+        }
+
+        .explanation {
+            line-height: 1.7;
+        }
+
+        .print {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        @media(max-width: 600px) {
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .glass {
+                padding: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                display: block;
+            }
+
+            .lookup-section, .footer, .print {
+                display: none;
+            }
+
+            .glass, .section, .card {
+                background: white;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="glass">
+
+        <div class="header">
+            <h1>NSXAI 2.0</h1>
+            <h3>Neural Self-Explanatory AI</h3>
+            <p>Heart Disease Prediction Report Portal</p>
+        </div>
+
+        <div class="section lookup-section">
+            <h2>Find Your Report</h2>
+            <p>Enter your registered details to access your report.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <label>Patient ID</label>
+                <input
+                    type="text"
+                    name="patient_id"
+                    placeholder="Example: 25ES01"
+                    required
+                >
+
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="patient_name"
+                    placeholder="Enter your registered name"
+                    required
+                >
+
+                <label>Age</label>
+                <input
+                    type="number"
+                    name="age"
+                    min="1"
+                    max="120"
+                    placeholder="Enter your age"
+                    required
+                >
+
+                <button type="submit">
+                    View My Report
+                </button>
+            </form>
+
+            {% if error %}
+                <div class="error">
+                    {{ error }}
+                </div>
+            {% endif %}
+        </div>
+
+        {% if result %}
+        <div class="section">
+
+            <h2>Heart Disease Prediction Report</h2>
+
+            <div class="result-grid">
+
+                <div class="card">
+                    <h3>Patient Details</h3>
+                    <p><strong>Patient ID:</strong> 25ES0{{ result.patient.id }}</p>
+                    <p><strong>Name:</strong> {{ result.patient.patient_name }}</p>
+                    <p><strong>Age:</strong> {{ result.patient.age }}</p>
+                </div>
+
+                <div class="card">
+                    <h3>Prediction Result</h3>
+                    <p><strong>Status:</strong> {{ result.label }}</p>
+                    <p><strong>Confidence:</strong> {{ result.prob|floatformat:2 }}%</p>
+                    <p><strong>Model:</strong> Neural Network</p>
+                </div>
+
+            </div>
+
+            <div class="card" style="margin-top:15px;">
+                <h3>AI Explanation</h3>
+                <p class="explanation">
+                    {{ result.explanation }}
+                </p>
+            </div>
+
+            <button class="print" onclick="window.print()">
+                Print / Save Report as PDF
+            </button>
+
+            <p style="font-size:12px; color:#64748b;">
+                This prediction is decision-support information and
+                should not replace professional medical assessment.
+            </p>
+
+        </div>
+        {% endif %}
+
+        <div class="footer">
+            NSXAI 2.0 | Heart Disease Decision Support System
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

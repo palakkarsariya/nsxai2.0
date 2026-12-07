@@ -1,65 +1,96 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Edit Patient | NSXAI 2.0</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Patient | NSXAI 2.0</title>
 
 <style>
 :root {
-    --glass-bg: rgba(255, 255, 255, 0.18);
-    --glass-border: rgba(255, 255, 255, 0.35);
-    --primary: #38bdf8;
-    --secondary: #0ea5e9;
-    --accent: #6366f1;
-    --text-dark: #0f172a;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --background: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --danger: #dc2626;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
+    padding: 35px 15px;
     min-height: 100vh;
-    font-family: "Segoe UI", sans-serif;
-    background: linear-gradient(135deg, #cfe9ff, #e0f2ff);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e0f2fe, #f1f5f9);
+    color: var(--text);
 }
 
 .container {
-    width: 95%;
-    max-width: 1200px;
+    max-width: 1150px;
+    margin: auto;
 }
 
-.glass {
-    background: var(--glass-bg);
-    backdrop-filter: blur(16px);
-    border: 1px solid var(--glass-border);
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 18px;
     padding: 30px;
-    box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+    box-shadow: 0 12px 35px rgba(15, 23, 42, 0.07);
 }
 
-h2 {
-    text-align: center;
-    margin-top: 0;
-    color: var(--text-dark);
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 25px;
+    margin: 0 0 6px;
+}
+
+.header p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 14px;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    background: #475569;
+    padding: 10px 17px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
 .section {
-    margin-top: 25px;
+    margin-top: 28px;
 }
 
-.section h3 {
-    margin-bottom: 15px;
-    color: var(--text-dark);
+.section-heading {
+    font-size: 17px;
+    font-weight: 700;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
 }
 
 .grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    gap: 22px;
 }
 
 .field {
@@ -69,158 +100,470 @@ h2 {
 
 label {
     font-size: 13px;
-    margin-bottom: 4px;
-    font-weight: 600;
+    font-weight: 650;
+    margin-bottom: 8px;
 }
 
-input {
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: none;
-    outline: none;
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
     font-size: 14px;
+    outline: none;
+    transition: 0.2s;
 }
 
-small {
+input:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+input.invalid, select.invalid {
+    border-color: var(--danger);
+    background: #fffafa;
+}
+
+input.valid, select.valid {
+    border-color: var(--success);
+}
+
+.hint {
     font-size: 11px;
-    opacity: 0.8;
+    color: var(--muted);
+    margin-top: 6px;
+}
+
+.error {
+    color: var(--danger);
+    font-size: 11px;
+    min-height: 15px;
+    margin-top: 4px;
 }
 
 .actions {
-    text-align: center;
-    margin-top: 30px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 32px;
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
 }
 
 button {
-    padding: 10px 22px;
-    border-radius: 10px;
     border: none;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-size: 14px;
     font-weight: 600;
-    color: white;
     cursor: pointer;
 }
 
-.update {
-    background: linear-gradient(135deg, var(--primary), var(--secondary));
-}
-
-.cancel {
-    background: #64748b;
-    margin-left: 10px;
-}
-
-.dashboard-btn {
-    display: inline-block;
-    margin-bottom: 15px;
-    padding: 8px 16px;
-    border-radius: 10px;
-    border: none;
-    cursor: pointer;
-    font-weight: 600;
+.save-btn {
     color: white;
-    background: linear-gradient(135deg, var(--accent), #4f46e5);
+    background: var(--primary);
+}
+
+.save-btn:hover {
+    background: var(--primary-dark);
+}
+
+.cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
     text-decoration: none;
+    padding: 12px 23px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
 }
-.dashboard-btn:hover { opacity: 0.85; }
+
+.form-message {
+    display: none;
+    padding: 12px;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    .actions button,
+    .cancel-btn {
+        text-align: center;
+        width: 100%;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <div class="container">
-<div class="glass">
+<div class="card">
 
-    <!-- Dashboard Button -->
-    <a href="{% url 'dashboard' %}" class="dashboard-btn">← Dashboard</a>
+    <div class="header">
+        <div>
+            <h1>Edit Patient Details</h1>
+            <p>Update demographic and clinical information</p>
+        </div>
 
-    <h2>Edit Patient Details</h2>
+        <a href="{% url 'dashboard' %}" class="back-btn">
+            ← Dashboard
+        </a>
+    </div>
 
-    <form method="post">
+    <form method="post" id="patientForm" novalidate>
         {% csrf_token %}
 
-        <!-- Patient Demographics -->
+        <div id="formMessage" class="form-message">
+            Please correct the highlighted fields before saving.
+        </div>
+
+        <!-- DEMOGRAPHIC INFORMATION -->
         <div class="section">
-            <h3>Patient Demographic Information</h3>
+            <div class="section-heading">
+                Patient Demographic Information
+            </div>
+
             <div class="grid">
+
                 <div class="field">
-                    <label>Patient Name</label>
-                    <input type="text" name="patient_name" value="{{ patient.patient_name }}" required>
+                    <label for="patient_name">Patient Name *</label>
+                    <input type="text"
+                           id="patient_name"
+                           name="patient_name"
+                           value="{{ patient.patient_name }}"
+                           maxlength="100"
+                           autocomplete="off"
+                           required>
+                    <small class="hint">Required · Maximum 100 characters</small>
+                    <small class="error" id="patient_name_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Age</label>
-                    <input type="number" name="age" value="{{ patient.age }}" required>
-                    <small>Range: 0 – 100 years</small>
+                    <label for="age">Age (years) *</label>
+                    <input type="number"
+                           id="age"
+                           name="age"
+                           value="{{ patient.age }}"
+                           min="1" max="100"
+                           step="1"
+                           required>
+                    <small class="hint">Valid range: 1–100 years · Whole numbers only</small>
+                    <small class="error" id="age_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Sex</label>
-                    <input type="number" name="sex" value="{{ patient.sex }}" required>
-                    <small>0 = Female, 1 = Male</small>
+                    <label for="sex">Sex *</label>
+                    <select id="sex" name="sex" required>
+                        <option value="">Select sex</option>
+                        <option value="0" {% if patient.sex == 0 %}selected{% endif %}>Female</option>
+                        <option value="1" {% if patient.sex == 1 %}selected{% endif %}>Male</option>
+                    </select>
+                    <small class="hint">0 = Female · 1 = Male</small>
+                    <small class="error" id="sex_error"></small>
                 </div>
+
             </div>
         </div>
 
-        <!-- Clinical Information -->
+        <!-- CLINICAL INFORMATION -->
         <div class="section">
-            <h3>Clinical Information (Heart Dataset)</h3>
+            <div class="section-heading">
+                Clinical Measurements
+            </div>
+
             <div class="grid">
+
                 <div class="field">
-                    <label>Chest Pain Type (cp)</label>
-                    <input type="number" name="cp" value="{{ patient.cp }}" required>
+                    <label for="cp">Chest Pain Type (cp) *</label>
+                    <select id="cp" name="cp" required>
+                        <option value="">Select type</option>
+                        <option value="0" {% if patient.cp == 0 %}selected{% endif %}>Type 0</option>
+                        <option value="1" {% if patient.cp == 1 %}selected{% endif %}>Type 1</option>
+                        <option value="2" {% if patient.cp == 2 %}selected{% endif %}>Type 2</option>
+                        <option value="3" {% if patient.cp == 3 %}selected{% endif %}>Type 3</option>
+                    </select>
+                    <small class="hint">Allowed values: 0–3</small>
+                    <small class="error" id="cp_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Resting Blood Pressure (trestbps)</label>
-                    <input type="number" name="trestbps" value="{{ patient.trestbps }}" required>
+                    <label for="trestbps">Resting Blood Pressure *</label>
+                    <input type="number"
+                           id="trestbps"
+                           name="trestbps"
+                           value="{{ patient.trestbps }}"
+                           min="50" max="250" step="1" required>
+                    <small class="hint">Valid range: 50–250 mmHg</small>
+                    <small class="error" id="trestbps_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Serum Cholesterol (chol)</label>
-                    <input type="number" name="chol" value="{{ patient.chol }}" required>
+                    <label for="chol">Serum Cholesterol *</label>
+                    <input type="number"
+                           id="chol"
+                           name="chol"
+                           value="{{ patient.chol }}"
+                           min="50" max="700" step="1" required>
+                    <small class="hint">Valid range: 50–700 mg/dL</small>
+                    <small class="error" id="chol_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Fasting Blood Sugar (fbs)</label>
-                    <input type="number" name="fbs" value="{{ patient.fbs }}" required>
+                    <label for="fbs">Fasting Blood Sugar *</label>
+                    <select id="fbs" name="fbs" required>
+                        <option value="">Select value</option>
+                        <option value="0" {% if patient.fbs == 0 %}selected{% endif %}>0 - No</option>
+                        <option value="1" {% if patient.fbs == 1 %}selected{% endif %}>1 - Yes</option>
+                    </select>
+                    <small class="hint">0 = No · 1 = Yes</small>
+                    <small class="error" id="fbs_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Resting ECG (restecg)</label>
-                    <input type="number" name="restecg" value="{{ patient.restecg }}" required>
+                    <label for="restecg">Resting ECG *</label>
+                    <select id="restecg" name="restecg" required>
+                        <option value="">Select value</option>
+                        <option value="0" {% if patient.restecg == 0 %}selected{% endif %}>0</option>
+                        <option value="1" {% if patient.restecg == 1 %}selected{% endif %}>1</option>
+                        <option value="2" {% if patient.restecg == 2 %}selected{% endif %}>2</option>
+                    </select>
+                    <small class="hint">Allowed values: 0–2</small>
+                    <small class="error" id="restecg_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Max Heart Rate (thalach)</label>
-                    <input type="number" name="thalach" value="{{ patient.thalach }}" required>
+                    <label for="thalach">Maximum Heart Rate *</label>
+                    <input type="number"
+                           id="thalach"
+                           name="thalach"
+                           value="{{ patient.thalach }}"
+                           min="40" max="250" step="1" required>
+                    <small class="hint">Valid range: 40–250 bpm · Positive whole number</small>
+                    <small class="error" id="thalach_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Exercise Induced Angina (exang)</label>
-                    <input type="number" name="exang" value="{{ patient.exang }}" required>
+                    <label for="exang">Exercise Induced Angina *</label>
+                    <select id="exang" name="exang" required>
+                        <option value="">Select value</option>
+                        <option value="0" {% if patient.exang == 0 %}selected{% endif %}>0 - No</option>
+                        <option value="1" {% if patient.exang == 1 %}selected{% endif %}>1 - Yes</option>
+                    </select>
+                    <small class="hint">0 = No · 1 = Yes</small>
+                    <small class="error" id="exang_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>ST Depression (oldpeak)</label>
-                    <input type="text" name="oldpeak" value="{{ patient.oldpeak }}" required>
+                    <label for="oldpeak">ST Depression (oldpeak) *</label>
+                    <input type="number"
+                           id="oldpeak"
+                           name="oldpeak"
+                           value="{{ patient.oldpeak }}"
+                           min="-5" max="10"
+                           step="any" required>
+                    <small class="hint">Valid range: -5 to 10 · Decimal values allowed</small>
+                    <small class="error" id="oldpeak_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Slope</label>
-                    <input type="number" name="slope" value="{{ patient.slope }}" required>
+                    <label for="slope">Slope *</label>
+                    <select id="slope" name="slope" required>
+                        <option value="">Select slope</option>
+                        <option value="0" {% if patient.slope == 0 %}selected{% endif %}>0</option>
+                        <option value="1" {% if patient.slope == 1 %}selected{% endif %}>1</option>
+                        <option value="2" {% if patient.slope == 2 %}selected{% endif %}>2</option>
+                    </select>
+                    <small class="hint">Allowed values: 0–2</small>
+                    <small class="error" id="slope_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Major Vessels (ca)</label>
-                    <input type="number" name="ca" value="{{ patient.ca }}" required>
+                    <label for="ca">Major Vessels (ca) *</label>
+                    <select id="ca" name="ca" required>
+                        <option value="">Select vessels</option>
+                        <option value="0" {% if patient.ca == 0 %}selected{% endif %}>0</option>
+                        <option value="1" {% if patient.ca == 1 %}selected{% endif %}>1</option>
+                        <option value="2" {% if patient.ca == 2 %}selected{% endif %}>2</option>
+                        <option value="3" {% if patient.ca == 3 %}selected{% endif %}>3</option>
+                    </select>
+                    <small class="hint">Allowed values: 0–3</small>
+                    <small class="error" id="ca_error"></small>
                 </div>
+
                 <div class="field">
-                    <label>Thal</label>
-                    <input type="number" name="thal" value="{{ patient.thal }}" required>
+                    <label for="thal">Thal *</label>
+                    <select id="thal" name="thal" required>
+                        <option value="">Select value</option>
+                        <option value="1" {% if patient.thal == 1 %}selected{% endif %}>1</option>
+                        <option value="2" {% if patient.thal == 2 %}selected{% endif %}>2</option>
+                        <option value="3" {% if patient.thal == 3 %}selected{% endif %}>3</option>
+                    </select>
+                    <small class="hint">Allowed values: 1–3</small>
+                    <small class="error" id="thal_error"></small>
                 </div>
+
             </div>
         </div>
 
-        <!-- Actions -->
         <div class="actions">
-            <button type="submit" class="update">Update Details</button>
-            <a href="{% url 'patients_list' %}">
-                <button type="button" class="cancel">Cancel</button>
+            <a href="{% url 'patients_list' %}" class="cancel-btn">
+                Cancel
             </a>
+
+            <button type="submit" class="save-btn">
+                Save Patient Details
+            </button>
         </div>
+
     </form>
 
 </div>
 </div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("patientForm");
+
+    const numericRules = {
+        age: {min: 1, max: 100, integer: true, label: "Age"},
+        trestbps: {min: 50, max: 250, integer: true, label: "Resting blood pressure"},
+        chol: {min: 50, max: 700, integer: true, label: "Cholesterol"},
+        thalach: {min: 40, max: 250, integer: true, label: "Maximum heart rate"},
+        oldpeak: {min: -5, max: 10, integer: false, label: "ST depression"}
+    };
+
+    const dropdownRules = {
+        sex: ["0", "1"],
+        cp: ["0", "1", "2", "3"],
+        fbs: ["0", "1"],
+        restecg: ["0", "1", "2"],
+        exang: ["0", "1"],
+        slope: ["0", "1", "2"],
+        ca: ["0", "1", "2", "3"],
+        thal: ["1", "2", "3"]
+    };
+
+    function validateField(field) {
+
+        const name = field.name;
+        const value = field.value.trim();
+        const error = document.getElementById(name + "_error");
+
+        let message = "";
+
+        if (name === "patient_name") {
+            if (!value) {
+                message = "Patient name is required.";
+            } else if (value.length > 100) {
+                message = "Maximum 100 characters allowed.";
+            } else if (!/^[\p{L}][\p{L}\s'-]*$/u.test(value)) {
+                message = "Enter a valid name using letters only.";
+            }
+        }
+
+        if (numericRules[name]) {
+            const rule = numericRules[name];
+            const number = Number(value);
+
+            if (!value || !Number.isFinite(number)) {
+                message = rule.label + " is required.";
+            } else if (rule.integer && !/^\d+$/.test(value)) {
+                message = "Enter a whole number only.";
+            } else if (!rule.integer && !/^-?\d+(\.\d+)?$/.test(value)) {
+                message = "Enter a valid decimal number.";
+            } else if (number < rule.min || number > rule.max) {
+                message = "Enter a value between " + rule.min + " and " + rule.max + ".";
+            }
+        }
+
+        if (dropdownRules[name]) {
+            if (!dropdownRules[name].includes(value)) {
+                message = "Please select a valid option.";
+            }
+        }
+
+        if (message) {
+            field.classList.add("invalid");
+            field.classList.remove("valid");
+            error.textContent = message;
+            return false;
+        }
+
+        field.classList.remove("invalid");
+        field.classList.add("valid");
+        error.textContent = "";
+
+        return true;
+    }
+
+    form.querySelectorAll("input, select").forEach(function (field) {
+
+        field.addEventListener("input", function () {
+            validateField(field);
+        });
+
+        field.addEventListener("change", function () {
+            validateField(field);
+        });
+
+        field.addEventListener("blur", function () {
+            validateField(field);
+        });
+    });
+
+    form.addEventListener("submit", function (event) {
+
+        let isValid = true;
+
+        form.querySelectorAll("input, select").forEach(function (field) {
+            if (!validateField(field)) {
+                isValid = false;
+            }
+        });
+
+        if (!isValid) {
+            event.preventDefault();
+
+            document.getElementById("formMessage").style.display = "block";
+
+            const firstInvalid = form.querySelector(".invalid");
+            if (firstInvalid) {
+                firstInvalid.focus();
+                firstInvalid.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+        }
+    });
+
+});
+</script>
 
 </body>
 </html>
