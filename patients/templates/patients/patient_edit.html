@@ -116,6 +116,18 @@ input, select {
     transition: 0.2s;
 }
 
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    resize: vertical;
+}
+
 input:focus, select:focus {
     border-color: var(--primary);
     box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
@@ -426,6 +438,21 @@ button {
                     <small class="error" id="thal_error"></small>
                 </div>
 
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-heading">
+                Doctor Remarks
+            </div>
+            <div class="field">
+                <label for="doctor_remarks">Clinical Remarks</label>
+                <textarea id="doctor_remarks"
+                          name="doctor_remarks"
+                          rows="5"
+                          maxlength="3000"
+                          placeholder="Enter optional doctor remarks">{{ patient.doctor_remarks }}</textarea>
+                <small class="hint">Remarks are visible to the patient in the customer report portal.</small>
             </div>
         </div>
 

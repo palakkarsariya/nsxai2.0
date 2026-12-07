@@ -227,22 +227,46 @@
                     <p><strong>Patient ID:</strong> 25ES0{{ result.patient.id }}</p>
                     <p><strong>Name:</strong> {{ result.patient.patient_name }}</p>
                     <p><strong>Age:</strong> {{ result.patient.age }}</p>
+                    <p><strong>Sex:</strong> {% if result.patient.sex == 1 %}Male{% else %}Female{% endif %}</p>
+                    <p><strong>Chest Pain Type:</strong> {{ result.patient.cp }}</p>
+                    <p><strong>Resting Blood Pressure:</strong> {{ result.patient.trestbps }} mmHg</p>
+                    <p><strong>Cholesterol:</strong> {{ result.patient.chol }} mg/dL</p>
+                    <p><strong>Fasting Blood Sugar:</strong> {{ result.patient.fbs }}</p>
+                    <p><strong>Resting ECG:</strong> {{ result.patient.restecg }}</p>
+                    <p><strong>Maximum Heart Rate:</strong> {{ result.patient.thalach }} bpm</p>
+                    <p><strong>Exercise-Induced Angina:</strong> {% if result.patient.exang == 1 %}Yes{% else %}No{% endif %}</p>
+                    <p><strong>ST Depression:</strong> {{ result.patient.oldpeak }}</p>
+                    <p><strong>Slope:</strong> {{ result.patient.slope }}</p>
+                    <p><strong>Major Vessels:</strong> {{ result.patient.ca }}</p>
+                    <p><strong>Thalassemia:</strong> {{ result.patient.thal }}</p>
                 </div>
 
+                {% if result.report %}
                 <div class="card">
                     <h3>Prediction Result</h3>
                     <p><strong>Status:</strong> {{ result.label }}</p>
                     <p><strong>Confidence:</strong> {{ result.prob|floatformat:2 }}%</p>
                     <p><strong>Model:</strong> Neural Network</p>
                 </div>
+                {% endif %}
 
             </div>
 
+            {% if result.report %}
             <div class="card" style="margin-top:15px;">
                 <h3>AI Explanation</h3>
                 <p class="explanation">
                     {{ result.explanation }}
                 </p>
+            </div>
+
+            <div class="card" style="margin-top:15px;">
+                <h3>Doctor Remarks</h3>
+                {% if result.patient.doctor_remarks %}
+                    <p class="explanation">{{ result.patient.doctor_remarks }}</p>
+                {% else %}
+                    <p class="explanation">No doctor remarks have been added yet.</p>
+                {% endif %}
             </div>
 
             <button class="print" onclick="window.print()">
@@ -253,6 +277,24 @@
                 This prediction is decision-support information and
                 should not replace professional medical assessment.
             </p>
+            {% else %}
+            <div class="card" style="margin-top:15px;">
+                <h3>Report Not Available</h3>
+                <p class="explanation">
+                    A report for this patient has not been generated yet.
+                    Please contact NSXAI doctors for assistance.
+                </p>
+            </div>
+
+            <div class="card" style="margin-top:15px;">
+                <h3>Doctor Remarks</h3>
+                {% if result.patient.doctor_remarks %}
+                    <p class="explanation">{{ result.patient.doctor_remarks }}</p>
+                {% else %}
+                    <p class="explanation">No doctor remarks have been added yet.</p>
+                {% endif %}
+            </div>
+            {% endif %}
 
         </div>
         {% endif %}
